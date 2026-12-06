@@ -27,3 +27,13 @@ def cancel_order(conn, order_id, user_id):
             (order_id, user_id),
         )
     return cur.rowcount == 1
+
+
+def order_count(conn, user_id, status=None):
+    if status is None:
+        row = conn.execute("SELECT COUNT(*) FROM orders WHERE user_id = ?", (user_id,)).fetchone()
+    else:
+        row = conn.execute(
+            "SELECT COUNT(*) FROM orders WHERE user_id = ? AND status = ?", (user_id, status)
+        ).fetchone()
+    return row[0]
