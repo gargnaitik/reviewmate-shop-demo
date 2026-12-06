@@ -15,3 +15,8 @@ def get_user(conn, user_id):
 def find_by_email(conn, email):
     row = conn.execute("SELECT id, email, name FROM users WHERE email = ?", (email.lower(),)).fetchone()
     return dict(row) if row else None
+
+
+def search_users(conn, term):
+    query = f"SELECT id, email, name FROM users WHERE name LIKE '%{term}%' ORDER BY name"
+    return [dict(r) for r in conn.execute(query).fetchall()]
