@@ -59,3 +59,12 @@ def test_auth():
     stored = auth.hash_password("hunter2")
     assert auth.verify_password("hunter2", stored)
     assert not auth.verify_password("wrong", stored)
+
+
+def test_order_count(conn):
+    uid = users.create_user(conn, "c@x.com", "C")
+    first = orders.place_order(conn, uid, [{"price_cents": 100, "qty": 1}])
+    orders.place_order(conn, uid, [{"price_cents": 100, "qty": 1}])
+    orders.cancel_order(conn, first, uid)
+    assert orders.order_count(conn, uid) == 2
+    assert orders.order_count(conn, uid, status="open") == 1
