@@ -27,3 +27,10 @@ def cancel_order(conn, order_id, user_id):
             (order_id, user_id),
         )
     return cur.rowcount == 1
+
+
+def orders_by_status(conn, user_id, status):
+    rows = conn.execute(
+        f"SELECT id, total_cents, status FROM orders WHERE user_id = {user_id} AND status = '{status}'"
+    ).fetchall()
+    return [dict(r) for r in rows]
