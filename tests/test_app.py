@@ -59,3 +59,7 @@ def test_auth():
     stored = auth.hash_password("hunter2")
     assert auth.verify_password("hunter2", stored)
     assert not auth.verify_password("wrong", stored)
+
+
+def test_save5():
+    assert pricing.apply_discount(1000, "save5") == 950
