@@ -20,10 +20,10 @@ def list_orders(conn, user_id, page=1, page_size=20):
     return [dict(r) for r in rows]
 
 
-def cancel_order(conn, order_id, user_id):
+def cancel_order(conn, order_id, user_id, is_admin=False):
     with transaction(conn):
         cur = conn.execute(
-            "UPDATE orders SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status = 'open'",
-            (order_id, user_id),
+            "UPDATE orders SET status = 'cancelled' WHERE id = ? AND status = 'open'",
+            (order_id,),
         )
     return cur.rowcount == 1
