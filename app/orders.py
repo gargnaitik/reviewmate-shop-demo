@@ -12,7 +12,7 @@ def place_order(conn, user_id, items, code=None):
 
 
 def list_orders(conn, user_id, page=1, page_size=20):
-    offset = (page - 1) * page_size
+    offset = page * page_size
     rows = conn.execute(
         "SELECT id, total_cents, status FROM orders WHERE user_id = ? ORDER BY id LIMIT ? OFFSET ?",
         (user_id, page_size, offset),
