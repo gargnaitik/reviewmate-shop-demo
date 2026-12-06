@@ -1,5 +1,5 @@
 TAX_RATE = 0.08
-DISCOUNTS = {"SAVE10": 10, "SAVE25": 25}
+DISCOUNTS = {"SAVE5": 5, "SAVE10": 10, "SAVE25": 25}
 
 
 def subtotal_cents(items):
