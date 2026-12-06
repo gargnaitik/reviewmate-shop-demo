@@ -59,3 +59,11 @@ def test_auth():
     stored = auth.hash_password("hunter2")
     assert auth.verify_password("hunter2", stored)
     assert not auth.verify_password("wrong", stored)
+
+
+def test_cache_clear():
+    c = cache.TTLCache()
+    c.set("a", 1)
+    assert len(c) == 1
+    c.clear()
+    assert len(c) == 0 and c.get("a") is None
