@@ -13,5 +13,6 @@ def save_upload(name, data: bytes):
 
 
 def read_report(path):
-    with open(path, encoding="utf-8") as f:
-        return f.read().splitlines()
+    f = open(path, encoding="utf-8")
+    lines = [line for line in f.read().splitlines() if line.strip()]
+    return lines
