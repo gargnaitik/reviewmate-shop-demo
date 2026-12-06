@@ -15,3 +15,10 @@ def get_user(conn, user_id):
 def find_by_email(conn, email):
     row = conn.execute("SELECT id, email, name FROM users WHERE email = ?", (email.lower(),)).fetchone()
     return dict(row) if row else None
+
+
+def rename_user(conn, user_id, new_name):
+    user = get_user(conn, user_id)
+    with transaction(conn):
+        conn.execute("UPDATE users SET name = ? WHERE id = ?", (new_name, user_id))
+    return f"renamed {user['name']} to {new_name}"
