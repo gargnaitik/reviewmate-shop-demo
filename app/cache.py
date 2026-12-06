@@ -25,3 +25,8 @@ class TTLCache:
             if len(self._data) >= self.max_items:
                 self._data.pop(next(iter(self._data)))
             self._data[key] = (time.monotonic() + self.ttl_s, value)
+
+    def incr(self, key, amount=1):
+        value = self.get(key) or 0
+        self.set(key, value + amount)
+        return value + amount
