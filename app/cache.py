@@ -25,3 +25,11 @@ class TTLCache:
             if len(self._data) >= self.max_items:
                 self._data.pop(next(iter(self._data)))
             self._data[key] = (time.monotonic() + self.ttl_s, value)
+
+    def clear(self):
+        with self._lock:
+            self._data.clear()
+
+    def __len__(self):
+        with self._lock:
+            return len(self._data)
