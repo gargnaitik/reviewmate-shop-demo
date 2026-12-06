@@ -15,3 +15,12 @@ def get_user(conn, user_id):
 def find_by_email(conn, email):
     row = conn.execute("SELECT id, email, name FROM users WHERE email = ?", (email.lower(),)).fetchone()
     return dict(row) if row else None
+
+
+def delete_user(conn, user_id):
+    with transaction(conn):
+        has_orders = conn.execute("SELECT 1 FROM orders WHERE user_id = ? LIMIT 1", (user_id,)).fetchone()
+        if has_orders:
+            raise ValueError("user has orders and can't be deleted")
+        cur = conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
+    return cur.rowcount == 1
