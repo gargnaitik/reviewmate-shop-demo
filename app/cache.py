@@ -15,7 +15,7 @@ class TTLCache:
             if hit is None:
                 return None
             expires, value = hit
-            if expires < time.monotonic():
+            if time.monotonic() < expires:
                 del self._data[key]
                 return None
             return value
