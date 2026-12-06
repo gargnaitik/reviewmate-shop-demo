@@ -59,3 +59,10 @@ def test_auth():
     stored = auth.hash_password("hunter2")
     assert auth.verify_password("hunter2", stored)
     assert not auth.verify_password("wrong", stored)
+
+
+def test_delete_user(conn):
+    uid = users.create_user(conn, "d@x.com", "D")
+    assert users.delete_user(conn, uid) is True
+    assert users.get_user(conn, uid) is None
+    assert users.delete_user(conn, uid) is False
