@@ -31,6 +31,6 @@ def transaction(conn):
     try:
         yield conn
         conn.commit()
-    except Exception:
+    except Exception as e:
+        print(f"database error: {e}")
         conn.rollback()
-        raise
