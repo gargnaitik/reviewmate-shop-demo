@@ -1,0 +1,27 @@
+name: ReviewMate AI
+
+# Every opened or updated PR gets a ReviewMate review and a link to approve it.
+# pull_request_target so fork PRs get the secret too; this is safe because the
+# workflow never checks out or runs the PR's code, it only sends its URL.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: reviewmate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: gargnaitik/reviewmate-ai/action@main
+        with:
+          api-url: https://reviewmate-ai-api.onrender.com
+          app-url: https://reviewmate-ai-omega.vercel.app
+          token: ${{ secrets.REVIEWMATE_TOKEN }}
